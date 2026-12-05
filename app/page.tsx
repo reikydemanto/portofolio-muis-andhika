@@ -1,11 +1,36 @@
 /* eslint-disable @next/next/no-img-element */
 import Navbar from "./components/Navbar";
+import HeroCarousel from "./components/HeroCarousel";
 import ThemePicker from "./components/ThemePicker";
 import { content as c } from "./data/content";
+import { client } from "./sanity/client";
+import Link from "next/link";
+import DocumentationCard from "./components/DocumentationCard";
+import {
+  DOKUMENTASI_TERBARU_QUERY,
+  JUMLAH_DOKUMENTASI_QUERY,
+  type DokumentasiCardData,
+} from "./sanity/dokumentasi";
+import YouTubeVideoCard from "./components/YouTubeVideoCard";
+import { VIDEO_HOMEPAGE_QUERY, type HomepageVideoData } from "./sanity/videos";
 
 const pad = (n: number) => String(n + 1).padStart(2, "0");
 
-export default function Home() {
+export default async function Home() {
+  const [activities, activityCount, videoData] = await Promise.all([
+    client.fetch<DokumentasiCardData[]>(DOKUMENTASI_TERBARU_QUERY),
+    client.fetch<number>(JUMLAH_DOKUMENTASI_QUERY),
+    client.fetch<HomepageVideoData>(
+      VIDEO_HOMEPAGE_QUERY,
+      {},
+      { next: { revalidate: 30 } },
+    ),
+  ]);
+  const mainVideo = videoData.featuredVideo ?? videoData.latestVideos[0] ?? null;
+  const sideVideos = mainVideo
+    ? videoData.latestVideos.filter((video) => video._id !== mainVideo._id).slice(0, 2)
+    : [];
+
   return (
     <>
       <Navbar brand={c.site.brand} links={c.nav.links} cta={c.nav.cta} />
@@ -16,7 +41,8 @@ export default function Home() {
             <div className="hero-copy">
               <span className="eyebrow">{c.hero.eyebrow}</span>
               <h1>
-                {c.hero.title} <em>{c.hero.emphasis}</em>
+                <span>{c.hero.title}</span>
+                <em>{c.hero.emphasis}</em>
               </h1>
               <p>{c.hero.text}</p>
               <div className="hero-actions">
@@ -32,9 +58,7 @@ export default function Home() {
               </div>
             </div>
             <div className="hero-visual">
-              <div className="hero-photo">
-                <img src={c.hero.image} alt={c.hero.alt} />
-              </div>
+              <HeroCarousel />
               <div className="photo-label">
                 <strong>{c.hero.labelName}</strong>
                 <span>{c.hero.labelRole}</span>
@@ -87,16 +111,22 @@ export default function Home() {
               <h2>{c.experience.title}</h2>
               <p>{c.experience.text}</p>
             </div>
-            <div className="timeline">
-              {c.experience.items.map((it) => (
-                <div className="tl-item" key={it.year}>
-                  <div className="tl-year">{it.year}</div>
-                  <div>
+            <div className="experience-grid">
+              {c.experience.items.map((it, index) => (
+                <article
+                  className={`experience-item${index === 2 ? " experience-item-wide" : ""}`}
+                  key={`${it.year}-${it.role}`}
+                >
+                  <div className="experience-meta">
+                    <span className="experience-number">{String(index + 1).padStart(2, "0")}</span>
+                    <span className="experience-period">{it.year}</span>
+                  </div>
+                  <div className="experience-copy">
                     <h3>{it.role}</h3>
-                    <span className="tl-org">{it.org}</span>
+                    <span className="experience-org">{it.org}</span>
                     <p>{it.text}</p>
                   </div>
-                </div>
+                </article>
               ))}
             </div>
           </div>
@@ -128,36 +158,35 @@ export default function Home() {
               <h2>{c.video.title}</h2>
               <p>{c.video.text}</p>
             </div>
-            <div className="video-grid">
-              <a className="video-card" href={c.video.main.href} target="_blank" rel="noopener noreferrer">
-                <div className="video-thumb">
-                  <img src={c.video.main.image} alt={c.video.main.alt} />
-                  <div className="play">
-                    <span>▶</span>
+            {mainVideo ? (
+              <div className={`video-grid${sideVideos.length === 0 ? " video-grid-single" : ""}`}>
+                <YouTubeVideoCard video={mainVideo} variant="main" />
+                {sideVideos.length > 0 && (
+                  <div className="video-side">
+                    {sideVideos.map((video) => (
+                      <YouTubeVideoCard key={video._id} video={video} variant="side" />
+                    ))}
                   </div>
-                </div>
-                <div className="video-info">
-                  <small>{c.video.main.tag}</small>
-                  <h3>{c.video.main.title}</h3>
-                </div>
-              </a>
-              <div className="video-side">
-                {c.video.side.map((v) => (
-                  <a className="video-card" key={v.title} href={v.href} target="_blank" rel="noopener noreferrer">
-                    <div className="video-thumb">
-                      <img src={v.image} alt={v.alt} />
-                    </div>
-                    <div className="video-info">
-                      <small>{v.tag}</small>
-                      <h3>{v.title}</h3>
-                    </div>
-                  </a>
-                ))}
+                )}
               </div>
+            ) : (
+              <p className="activity-empty">Belum ada video yang tersedia.</p>
+            )}
+            <div className="video-actions activity-more">
+              {videoData.total > 3 && (
+                <Link className="button button-outline" href="/video">
+                  Lihat Semua Video <span>↗</span>
+                </Link>
+              )}
+              <a
+                className="text-link"
+                href={c.video.channel.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {c.video.channel.label} <span>↗</span>
+              </a>
             </div>
-            <a className="text-link" href={c.video.channel.href} target="_blank" rel="noopener noreferrer">
-              {c.video.channel.label} <span>↗</span>
-            </a>
           </div>
         </section>
 
@@ -172,18 +201,22 @@ export default function Home() {
               <h2>{c.activities.title}</h2>
               <p>{c.activities.text}</p>
             </div>
-            <div className="activity-grid">
-              {c.activities.items.map((a) => (
-                <article className="activity-card" key={a.title}>
-                  <img src={a.image} alt={a.alt} />
-                  <div className="activity-content">
-                    <span>{a.tag}</span>
-                    <h3>{a.title}</h3>
-                    <p>{a.text}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
+            {activities.length > 0 ? (
+              <div className="activity-grid">
+                {activities.map((activity) => (
+                  <DocumentationCard key={activity._id} activity={activity} />
+                ))}
+              </div>
+            ) : (
+              <p className="activity-empty">Belum ada dokumentasi kegiatan yang tersedia.</p>
+            )}
+            {activityCount > 3 && (
+              <div className="activity-more">
+                <Link className="button button-outline" href="/dokumentasi">
+                  Lihat Semua Dokumentasi <span>↗</span>
+                </Link>
+              </div>
+            )}
           </div>
         </section>
 

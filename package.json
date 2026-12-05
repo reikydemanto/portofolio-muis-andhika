@@ -9,7 +9,10 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@sanity/image-url": "^2.2.0",
+    "@tailwindcss/typography": "^0.5.20",
     "next": "16.4.6",
+    "next-sanity": "^13.5.2",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },

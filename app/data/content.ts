@@ -1,7 +1,7 @@
 // Semua teks & gambar halaman ada di sini.
 // Nanti bagian ini bisa diganti dengan data dari Sanity.
 export const content = {
-  site: { brand: "ARDI", name: "Ardi Pratama" },
+  site: { brand: "CV BPB", name: "Muis Andhika" },
   nav: {
     links: [
       { href: "#tentang", label: "Tentang" },
@@ -13,17 +13,17 @@ export const content = {
     cta: { href: "#kontak", label: "Hubungi Saya" },
   },
   hero: {
-    eyebrow: "Pembicara · Fasilitator · Motivator",
-    title: "Menumbuhkan potensi,",
-    emphasis: "menggerakkan perubahan.",
-    text: "Saya Ardi Pratama. Mendampingi individu, komunitas, dan organisasi untuk bertumbuh melalui pembelajaran, kepemimpinan, dan pengembangan diri.",
+    eyebrow: "CV. BUNGA PUTRA BANGSA",
+    title: "Menumbuhkan Karakter,",
+    emphasis: "Mengasah Keterampilan, Mewujudkan Kemandirian.",
+    text: "Mitra terpercaya untuk pengembangan SDM, pelatihan vokasi dan kewirausahaan, event & outbound.",
     primary: { href: "#kontak", label: "Diskusikan Kolaborasi" },
     secondary: { href: "#tentang", label: "Kenali Saya" },
     note: "Terbuka untuk seminar, pelatihan, dan kolaborasi.",
     image: "/images/hero.svg",
-    alt: "Potret Ardi Pratama mengenakan pakaian formal",
-    labelName: "Ardi Pratama",
-    labelRole: "Pembicara & Penggerak Perubahan",
+    alt: "Potret Muis Andhika mengenakan pakaian formal",
+    labelName: "Muis Andhika, S.Psi., S.M., M.M.",
+    labelRole: "Praktisi Pengembangan SDM dan Pemberdayaan Masyarakat",
   },
   strip: {
     quote: "“Perubahan besar dimulai dari langkah kecil yang dilakukan dengan konsisten.”",
@@ -31,63 +31,101 @@ export const content = {
   },
   about: {
     eyebrow: "Tentang Saya",
-    title: "Membangun ruang untuk belajar dan bertumbuh.",
+    title: "Memahami Manusia, Mengembangkan Potensi, Mewujudkan Kemandirian.",
     paragraphs: [
-      "Saya percaya setiap orang memiliki potensi untuk berkembang. Melalui pengalaman di bidang pengembangan sumber daya manusia, pendidikan, dan kegiatan sosial, saya berupaya menghadirkan proses belajar yang relevan dan bisa diterapkan.",
-      "Fokus saya adalah membantu peserta menemukan perspektif baru, menyusun langkah nyata, dan membangun kebiasaan positif dalam kehidupan maupun pekerjaan.",
+      "Perjalanan saya membangun dan memimpin CV. Bunga Putra Bangsa (CV. BPB) berangkat dari ketertarikan terhadap bagaimana manusia bertumbuh dan bagaimana sebuah gagasan dapat diwujudkan melalui proses yang terarah. Berbasis di Kota Malang, saya mengembangkan berbagai program di bidang pengembangan SDM, pendidikan, kewirausahaan, pelatihan keterampilan, event, dan outbound.",
+
+      "Dalam setiap proses, saya percaya bahwa keberhasilan berawal dari kemauan untuk mendengarkan, memahami kebutuhan, dan menyusun langkah yang tepat. Melalui pendekatan yang humanis, terstruktur, dan kolaboratif, saya berupaya menghadirkan ruang belajar dan berkarya yang relevan, adaptif, serta memberikan manfaat bagi individu, organisasi, dan masyarakat."
     ],
+
     stats: [
-      { value: "10+", label: "Tahun pengalaman" },
-      { value: "80+", label: "Forum & kegiatan" },
-      { value: "2K+", label: "Peserta kegiatan" },
+      { value: "2012–2026", label: "Arsip Kegiatan" },
+      { value: "Malang Raya", label: "Wilayah Jangkauan" },
+      { value: "6", label: "Bidang Layanan" },
     ],
-    skillsLabel: "Keahlian",
-    skills: ["Public Speaking", "Fasilitasi", "Pengembangan SDM", "Kepemimpinan", "Penyusunan Modul", "Coaching"],
-    image: "/images/about.svg",
+
+    skillsLabel: "Bidang Kompetensi",
+    skills: [
+      "Pengembangan SDM & Psikologi",
+      "Edukasi & Pembinaan Generasi",
+      "Kemitraan Instansi & Publik",
+      "Pelatihan Vokasi & UMKM",
+      "Event",
+      "Outbound"
+    ],
+
+    image: "/images/tentang-saya.webp",
     alt: "Sesi diskusi dan pembelajaran bersama komunitas",
-    caption: "Belajar · Bertumbuh · Berdampak",
+    caption: "Muis Andhika · Founder CV. Bunga Putra Bangsa",
   },
   experience: {
     eyebrow: "Pengalaman",
-    title: "Perjalanan profesional.",
-    text: "Peran dan pengalaman yang membentuk cara saya mendampingi orang lain bertumbuh.",
+    title: "Rekam Jejak & Kolaborasi",
+    text: "Perjalanan, kolaborasi, dan kontribusi dalam pengembangan manusia dan masyarakat.",
     items: [
-      { year: "2022 — Sekarang", role: "Pembicara & Fasilitator Independen", org: "Berbagai organisasi dan komunitas", text: "Mengisi seminar, pelatihan, dan sesi fasilitasi bertema kepemimpinan dan pengembangan diri." },
-      { year: "2018 — 2022", role: "Trainer Pengembangan SDM", org: "Nama Lembaga Pelatihan", text: "Merancang dan membawakan program pelatihan untuk peserta dari berbagai instansi dan perusahaan." },
-      { year: "2015 — 2018", role: "Koordinator Program Pendidikan", org: "Nama Organisasi", text: "Mengelola program belajar, tim relawan, dan kolaborasi dengan sekolah serta komunitas." },
-      { year: "2013 — 2015", role: "Penggerak Komunitas", org: "Komunitas Lokal", text: "Memulai kegiatan sosial dan ruang belajar bersama bagi pemuda di lingkungan sekitar." },
+      {
+        year: "2012 — 2026",
+        role: "Pengembangan Program & Kemitraan",
+        org: "CV. Bunga Putra Bangsa",
+        text: "Pelaksanaan berbagai program di bidang pengembangan SDM, pendidikan, pelatihan vokasi, kewirausahaan, event, dan outbound.",
+      },
+      {
+        year: "Lintas Sektor",
+        role: "Kolaborasi dan Kemitraan",
+        org: "Instansi Pemerintah, Kepolisian, dan Institusi Pendidikan",
+        text: "Menjangkau berbagai mitra, mulai dari instansi pemerintah, institusi kepolisian, badan narkotika, badan usaha, organisasi kepemudaan, hingga institusi pendidikan dasar, menengah, dan perguruan tinggi.",
+      },
+      {
+        year: "Kepemimpinan",
+        role: "Membangun dan Memimpin Perusahaan",
+        org: "CV. Bunga Putra Bangsa (CV. BPB)",
+        text: "Membangun dan memimpin CV. BPB sebagai wadah kolaborasi untuk menghadirkan program pengembangan SDM, pendidikan, kewirausahaan, pelatihan keterampilan, event, dan outbound.",
+      },
     ],
   },
+
   focus: {
     eyebrow: "Bidang Kegiatan",
-    title: "Hal yang saya kerjakan.",
-    text: "Topik dan pendekatan yang dapat disesuaikan dengan kebutuhan individu, komunitas, maupun organisasi.",
+    title: "Ruang untuk Mengembangkan Potensi.",
+    text: "Berbagai bidang layanan dan program yang kami hadirkan untuk mendukung pertumbuhan individu, komunitas, dan organisasi.",
     items: [
-      { title: "Motivasi & Pengembangan Diri", text: "Membangun pola pikir, kepercayaan diri, dan kebiasaan untuk berkembang." },
-      { title: "Kepemimpinan", text: "Mengembangkan kapasitas kepemimpinan, komunikasi, dan kerja sama tim." },
-      { title: "Pelatihan & Fasilitasi", text: "Merancang sesi belajar yang partisipatif, terarah, dan aplikatif." },
+      {
+        title: "Pengembangan SDM & Psikologi",
+        text: "Mendukung pengembangan potensi, karakter, dan kualitas sumber daya manusia melalui pendekatan yang humanis."
+      },
+      {
+        title: "Edukasi & Pembinaan Generasi",
+        text: "Menghadirkan kegiatan edukasi dan pembinaan untuk mendukung perkembangan karakter serta potensi generasi muda."
+      },
+      {
+        title: "Kemitraan Instansi & Publik",
+        text: "Membangun kolaborasi dengan instansi pemerintah, lembaga, organisasi, dan berbagai elemen masyarakat."
+      },
+      {
+        title: "Pelatihan Vokasi & UMKM",
+        text: "Menghadirkan pelatihan keterampilan praktis dan kewirausahaan untuk meningkatkan kompetensi serta kemandirian usaha."
+      },
+      {
+        title: "Event",
+        text: "Merancang dan menyelenggarakan kegiatan yang disesuaikan dengan kebutuhan instansi, organisasi, dan komunitas."
+      },
+      {
+        title: "Outbound",
+        text: "Menghadirkan aktivitas luar ruang untuk membangun kebersamaan, komunikasi, dan kerja sama tim."
+      },
     ],
   },
+
   video: {
     eyebrow: "Video Pilihan",
     title: "Gagasan dan cerita dalam video.",
-    text: "Cuplikan materi, wawancara, dan dokumentasi kegiatan. Tautan video dapat diarahkan ke kanal YouTube.",
-    main: { tag: "Materi Utama", title: "Menemukan Potensi dan Tujuan dalam Diri", href: "https://www.youtube.com/", image: "/images/video-utama.svg", alt: "Pembicara sedang menyampaikan materi di atas panggung" },
-    side: [
-      { tag: "Seminar", title: "Membangun Mental Bertumbuh", href: "https://www.youtube.com/", image: "/images/video-1.svg", alt: "Suasana seminar dan peserta" },
-      { tag: "Wawancara", title: "Belajar Memimpin dari Hal Sederhana", href: "https://www.youtube.com/", image: "/images/video-2.svg", alt: "Diskusi kelompok dalam pelatihan" },
-    ],
+    text: "Cuplikan materi, wawancara, dan dokumentasi kegiatan. Pilih video untuk langsung menontonnya di sini.",
     channel: { href: "https://www.youtube.com/", label: "Lihat kanal YouTube" },
   },
   activities: {
     eyebrow: "Dokumentasi",
     title: "Beberapa kegiatan terbaru.",
     text: "Potret perjalanan, kolaborasi, dan ruang belajar bersama berbagai komunitas.",
-    items: [
-      { tag: "Pelatihan · 2026", title: "Workshop Kepemimpinan Muda", text: "Sesi pembelajaran dan diskusi untuk mengembangkan kapasitas pemimpin muda.", image: "/images/kegiatan-1.svg", alt: "Peserta mengikuti pelatihan di ruang kelas" },
-      { tag: "Komunitas · 2026", title: "Bergerak Bersama Masyarakat", text: "Kolaborasi komunitas untuk membangun lingkungan yang lebih berdaya.", image: "/images/kegiatan-2.svg", alt: "Komunitas berkumpul dalam kegiatan bersama" },
-      { tag: "Seminar · 2025", title: "Ruang Inspirasi dan Aksi", text: "Berbagi gagasan dan pengalaman untuk mendorong perubahan positif.", image: "/images/kegiatan-3.svg", alt: "Pembicara memberikan materi dalam seminar" },
-    ],
   },
   testimonial: {
     quote: "Materi yang disampaikan relevan dan membuka perspektif baru. Peserta juga diajak untuk menyusun langkah nyata setelah kegiatan.",
