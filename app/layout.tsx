@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Ardi Pratama — Pembicara & Penggerak Perubahan",
+  title: "Muis Andhika — Pembicara & Penggerak Perubahan",
   description:
-    "Website personal branding Ardi Pratama — pembicara, fasilitator, dan penggerak pengembangan diri.",
+    "Website personal branding Muis Andhika — pembicara, fasilitator, dan penggerak pengembangan diri.",
 };
 
 export const viewport: Viewport = {

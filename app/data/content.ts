@@ -138,7 +138,7 @@ export const content = {
     button: { href: "https://wa.me/6281234567890", label: "Hubungi via WhatsApp" },
   },
   footer: {
-    copyright: "© 2026 Ardi Pratama. Seluruh hak cipta dilindungi.",
+    copyright: "© 2026 Muis Andhika. Seluruh hak cipta dilindungi.",
     links: [
       { href: "#tentang", label: "Tentang" },
       { href: "#video", label: "Video" },
