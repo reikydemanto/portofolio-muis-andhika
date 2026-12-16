@@ -5,19 +5,7 @@ import { LEGALITAS_LENGKAP_QUERY, type LegalitasPerusahaan } from "../sanity/leg
 
 export const metadata: Metadata = {
   title: "Legalitas Perusahaan | Muis Andhika",
-  description: "Informasi identitas dan administrasi CV. Bunga Putra Bangsa.",
-};
-
-const statusPerpajakanLabels: Record<string, string> = {
-  terdaftar: "Terdaftar sebagai wajib pajak",
-  "belum-dikonfirmasi": "Status belum dikonfirmasi",
-  "tidak-dipublikasikan": "Informasi tidak ditampilkan untuk publik",
-};
-
-const informasiSktLabels: Record<string, string> = {
-  tersedia: "Informasi tersedia; nomor surat tidak ditampilkan",
-  "belum-dikonfirmasi": "Informasi belum dikonfirmasi",
-  "tidak-dipublikasikan": "Informasi tidak ditampilkan untuk publik",
+  description: "Informasi identitas badan usaha dan administrasi perpajakan.",
 };
 
 function InfoItem({ label, value }: { label: string; value?: string | null }) {
@@ -31,7 +19,7 @@ function InfoItem({ label, value }: { label: string; value?: string | null }) {
   );
 }
 
-function formatTanggalAkta(date: string) {
+function formatTanggal(date: string) {
   const dateValue = new Date(`${date}T00:00:00Z`);
   if (Number.isNaN(dateValue.getTime())) return date;
 
@@ -49,13 +37,19 @@ export default async function LegalitasPage() {
     {},
     { next: { revalidate: 30 } },
   );
-  const dokumen = legalitas?.dokumen?.filter((item) => item.fileUrl) ?? [];
-  const statusPajak = legalitas?.statusPerpajakan
-    ? statusPerpajakanLabels[legalitas.statusPerpajakan]
-    : null;
-  const informasiSkt = legalitas?.informasiSkt
-    ? informasiSktLabels[legalitas.informasiSkt]
-    : null;
+
+  const hasIdentitas =
+    Boolean(legalitas?.namaBadanUsaha) ||
+    Boolean(legalitas?.bentukBadanUsaha) ||
+    Boolean(legalitas?.nomorAkta) ||
+    Boolean(legalitas?.tanggalAkta) ||
+    Boolean(legalitas?.namaNotaris) ||
+    Boolean(legalitas?.kedudukanNotaris) ||
+    Boolean(legalitas?.domisiliPerusahaan);
+  const hasPerpajakan =
+    Boolean(legalitas?.jenisWajibPajak) ||
+    Boolean(legalitas?.statusPerpajakan) ||
+    Boolean(legalitas?.tanggalTerdaftar);
 
   return (
     <main className="legalitas-page">
@@ -71,7 +65,7 @@ export default async function LegalitasPage() {
         </Link>
 
         <header className="legalitas-page-header">
-          <span className="eyebrow">CV. Bunga Putra Bangsa</span>
+          <span className="eyebrow">Legalitas</span>
           <h1>Legalitas Perusahaan</h1>
           <p>
             Informasi identitas badan usaha dan administrasi perusahaan sebagai bagian dari
@@ -79,78 +73,47 @@ export default async function LegalitasPage() {
           </p>
         </header>
 
-        {legalitas?.deskripsi && <p className="legalitas-description">{legalitas.deskripsi}</p>}
+        {hasIdentitas && legalitas && (
+          <section className="legalitas-detail-section" aria-labelledby="identitas-heading">
+            <div className="legalitas-detail-heading">
+              <span className="eyebrow">Identitas</span>
+              <h2 id="identitas-heading">Identitas dan Pendirian Perusahaan</h2>
+            </div>
+            <dl className="legalitas-info-grid">
+              <InfoItem label="Nama badan usaha" value={legalitas.namaBadanUsaha} />
+              <InfoItem label="Bentuk badan usaha" value={legalitas.bentukBadanUsaha} />
+              <InfoItem label="Nomor akta pendirian" value={legalitas.nomorAkta} />
+              <InfoItem
+                label="Tanggal akta pendirian"
+                value={legalitas.tanggalAkta ? formatTanggal(legalitas.tanggalAkta) : null}
+              />
+              <InfoItem label="Nama notaris" value={legalitas.namaNotaris} />
+              <InfoItem label="Kedudukan notaris" value={legalitas.kedudukanNotaris} />
+              <InfoItem label="Domisili perusahaan" value={legalitas.domisiliPerusahaan} />
+            </dl>
+          </section>
+        )}
 
-        <section className="legalitas-detail-section" aria-labelledby="identitas-heading">
-          <div className="legalitas-detail-heading">
-            <span className="eyebrow">Identitas</span>
-            <h2 id="identitas-heading">Identitas Badan Usaha</h2>
-          </div>
-          <dl className="legalitas-info-grid">
-            <InfoItem label="Nama badan usaha" value={legalitas?.namaBadanUsaha} />
-            <InfoItem label="Bentuk badan usaha" value={legalitas?.bentukBadanUsaha} />
-            <InfoItem label="Alamat atau domisili usaha" value={legalitas?.alamat} />
-            <InfoItem label="Nomor akta pendirian" value={legalitas?.nomorAkta} />
-            <InfoItem
-              label="Tanggal akta pendirian"
-              value={legalitas?.tanggalAkta ? formatTanggalAkta(legalitas.tanggalAkta) : null}
-            />
-          </dl>
-          {!legalitas?.namaBadanUsaha &&
-            !legalitas?.bentukBadanUsaha &&
-            !legalitas?.alamat &&
-            !legalitas?.nomorAkta &&
-            !legalitas?.tanggalAkta && (
-              <p className="legalitas-empty">Informasi identitas belum tersedia untuk ditampilkan.</p>
-            )}
-        </section>
+        {hasPerpajakan && legalitas && (
+          <section className="legalitas-detail-section" aria-labelledby="pajak-heading">
+            <div className="legalitas-detail-heading">
+              <span className="eyebrow">Administrasi</span>
+              <h2 id="pajak-heading">Administrasi Perpajakan</h2>
+            </div>
+            <dl className="legalitas-info-grid">
+              <InfoItem label="Jenis wajib pajak" value={legalitas.jenisWajibPajak} />
+              <InfoItem label="Status perpajakan" value={legalitas.statusPerpajakan} />
+              <InfoItem
+                label="Tanggal terdaftar"
+                value={legalitas.tanggalTerdaftar ? formatTanggal(legalitas.tanggalTerdaftar) : null}
+              />
+            </dl>
+          </section>
+        )}
 
-        <section className="legalitas-detail-section" aria-labelledby="pajak-heading">
-          <div className="legalitas-detail-heading">
-            <span className="eyebrow">Administrasi</span>
-            <h2 id="pajak-heading">Administrasi Perpajakan</h2>
-          </div>
-          <dl className="legalitas-info-grid">
-            <InfoItem label="Status wajib pajak" value={statusPajak} />
-            <InfoItem label="Surat Keterangan Terdaftar (SKT)" value={informasiSkt} />
-            <InfoItem
-              label="NPWP"
-              value="Nomor NPWP tidak ditampilkan untuk menjaga keamanan data."
-            />
-          </dl>
-        </section>
-
-        <section className="legalitas-detail-section" aria-labelledby="dokumen-heading">
-          <div className="legalitas-detail-heading">
-            <span className="eyebrow">Publikasi</span>
-            <h2 id="dokumen-heading">Dokumen Legalitas</h2>
-            <p>
-              Hanya dokumen yang telah disensor, disetujui, dan diaktifkan untuk publikasi yang
-              ditampilkan.
-            </p>
-          </div>
-          {dokumen.length > 0 ? (
-            <ul className="legalitas-document-grid">
-              {dokumen.map((item) => (
-                <li className="legalitas-document-card" key={item._key}>
-                  <span className="legalitas-document-type">{item.jenisDokumen}</span>
-                  <h3>{item.namaDokumen}</h3>
-                  {item.keterangan && <p>{item.keterangan}</p>}
-                  <a
-                    className="button button-outline legalitas-document-link"
-                    href={item.fileUrl ?? undefined}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Lihat Dokumen <span aria-hidden="true">↗</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="legalitas-empty">Belum ada dokumen legalitas yang disetujui untuk publikasi.</p>
-          )}
-        </section>
+        {!legalitas && (
+          <p className="legalitas-empty">Informasi legalitas belum tersedia untuk ditampilkan.</p>
+        )}
       </div>
     </main>
   );

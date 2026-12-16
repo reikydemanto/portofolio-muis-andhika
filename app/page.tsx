@@ -36,6 +36,16 @@ export default async function Home() {
   const sideVideos = mainVideo
     ? videoData.latestVideos.filter((video) => video._id !== mainVideo._id).slice(0, 2)
     : [];
+  const identitySummary = legalitas
+    ? [legalitas.namaBadanUsaha, legalitas.bentukBadanUsaha]
+        .filter((value): value is string => Boolean(value))
+        .join(" · ")
+    : "";
+  const taxSummary = legalitas
+    ? [legalitas.jenisWajibPajak, legalitas.statusPerpajakan]
+        .filter((value): value is string => Boolean(value))
+        .join(" · ")
+    : "";
 
   return (
     <>
@@ -157,61 +167,50 @@ export default async function Home() {
           </div>
         </section>
 
-        <section className="section legalitas-preview" id="legalitas">
-          <div className="container">
-            <div className="section-head">
-              <span className="eyebrow">Legalitas</span>
-              <h2>Legalitas &amp; Identitas Perusahaan</h2>
-              <p>
-                Informasi identitas badan usaha dan administrasi perusahaan sebagai bagian dari
-                komitmen terhadap profesionalitas dan kepercayaan mitra.
-              </p>
+        {legalitas && (
+          <section className="section legalitas-preview" id="legalitas">
+            <div className="container">
+              <div className="section-head">
+                <span className="eyebrow">Legalitas</span>
+                <h2>Legalitas &amp; Identitas Perusahaan</h2>
+                <p>
+                  Informasi identitas badan usaha dan administrasi perusahaan sebagai bagian dari
+                  komitmen terhadap profesionalitas dan kepercayaan mitra.
+                </p>
+              </div>
+              <div className="legalitas-preview-grid">
+                <article className="legalitas-preview-card">
+                  <span className="legalitas-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 9h.01M15 9h.01M9 12h.01M15 12h.01" />
+                    </svg>
+                  </span>
+                  <div>
+                    <h3>Identitas dan Pendirian Perusahaan</h3>
+                    {identitySummary && <p>{identitySummary}</p>}
+                  </div>
+                </article>
+                <article className="legalitas-preview-card">
+                  <span className="legalitas-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M4 3h16v18l-3-2-3 2-3-2-3 2-4-2V3Z" />
+                      <path d="M8 8h8M8 12h5" />
+                    </svg>
+                  </span>
+                  <div>
+                    <h3>Administrasi Perpajakan</h3>
+                    {taxSummary && <p>{taxSummary}</p>}
+                  </div>
+                </article>
+              </div>
+              <div className="legalitas-preview-action">
+                <Link className="text-link" href="/legalitas">
+                  Lihat Informasi Legalitas <span aria-hidden="true">↗</span>
+                </Link>
+              </div>
             </div>
-            <div className="legalitas-preview-grid">
-              <article className="legalitas-preview-card">
-                <span className="legalitas-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 9h.01M15 9h.01M9 12h.01M15 12h.01" />
-                  </svg>
-                </span>
-                <div>
-                  <h3>Identitas Badan Usaha</h3>
-                  <p>
-                    {legalitas?.namaBadanUsaha
-                      ? [
-                          legalitas.namaBadanUsaha,
-                          legalitas.bentukBadanUsaha,
-                        ]
-                          .filter(Boolean)
-                          .join(" · ")
-                      : "Informasi identitas ditampilkan setelah tersedia dan disetujui untuk publikasi."}
-                  </p>
-                </div>
-              </article>
-              <article className="legalitas-preview-card">
-                <span className="legalitas-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M4 3h16v18l-3-2-3 2-3-2-3 2-4-2V3Z" />
-                    <path d="M8 8h8M8 12h5" />
-                  </svg>
-                </span>
-                <div>
-                  <h3>Administrasi Perpajakan</h3>
-                  <p>
-                    {legalitas?.statusPerpajakan === "terdaftar"
-                      ? "Terdaftar sebagai wajib pajak. Nomor NPWP tidak dipublikasikan."
-                      : "Informasi administrasi perpajakan tanpa mempublikasikan nomor NPWP."}
-                  </p>
-                </div>
-              </article>
-            </div>
-            <div className="legalitas-preview-action">
-              <Link className="text-link" href="/legalitas">
-                Lihat Informasi Legalitas <span aria-hidden="true">↗</span>
-              </Link>
-            </div>
-          </div>
-        </section>
+          </section>
+        )}
 
         <section className="section" id="video">
           <div className="container">
