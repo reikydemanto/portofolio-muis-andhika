@@ -13,15 +13,21 @@ import {
 } from "./sanity/dokumentasi";
 import YouTubeVideoCard from "./components/YouTubeVideoCard";
 import { VIDEO_HOMEPAGE_QUERY, type HomepageVideoData } from "./sanity/videos";
+import { LEGALITAS_RINGKAS_QUERY, type LegalitasRingkas } from "./sanity/legalitas";
 
 const pad = (n: number) => String(n + 1).padStart(2, "0");
 
 export default async function Home() {
-  const [activities, activityCount, videoData] = await Promise.all([
+  const [activities, activityCount, videoData, legalitas] = await Promise.all([
     client.fetch<DokumentasiCardData[]>(DOKUMENTASI_TERBARU_QUERY),
     client.fetch<number>(JUMLAH_DOKUMENTASI_QUERY),
     client.fetch<HomepageVideoData>(
       VIDEO_HOMEPAGE_QUERY,
+      {},
+      { next: { revalidate: 30 } },
+    ),
+    client.fetch<LegalitasRingkas | null>(
+      LEGALITAS_RINGKAS_QUERY,
       {},
       { next: { revalidate: 30 } },
     ),
@@ -147,6 +153,62 @@ export default async function Home() {
                   <p>{it.text}</p>
                 </article>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section legalitas-preview" id="legalitas">
+          <div className="container">
+            <div className="section-head">
+              <span className="eyebrow">Legalitas</span>
+              <h2>Legalitas &amp; Identitas Perusahaan</h2>
+              <p>
+                Informasi identitas badan usaha dan administrasi perusahaan sebagai bagian dari
+                komitmen terhadap profesionalitas dan kepercayaan mitra.
+              </p>
+            </div>
+            <div className="legalitas-preview-grid">
+              <article className="legalitas-preview-card">
+                <span className="legalitas-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 9h.01M15 9h.01M9 12h.01M15 12h.01" />
+                  </svg>
+                </span>
+                <div>
+                  <h3>Identitas Badan Usaha</h3>
+                  <p>
+                    {legalitas?.namaBadanUsaha
+                      ? [
+                          legalitas.namaBadanUsaha,
+                          legalitas.bentukBadanUsaha,
+                        ]
+                          .filter(Boolean)
+                          .join(" · ")
+                      : "Informasi identitas ditampilkan setelah tersedia dan disetujui untuk publikasi."}
+                  </p>
+                </div>
+              </article>
+              <article className="legalitas-preview-card">
+                <span className="legalitas-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M4 3h16v18l-3-2-3 2-3-2-3 2-4-2V3Z" />
+                    <path d="M8 8h8M8 12h5" />
+                  </svg>
+                </span>
+                <div>
+                  <h3>Administrasi Perpajakan</h3>
+                  <p>
+                    {legalitas?.statusPerpajakan === "terdaftar"
+                      ? "Terdaftar sebagai wajib pajak. Nomor NPWP tidak dipublikasikan."
+                      : "Informasi administrasi perpajakan tanpa mempublikasikan nomor NPWP."}
+                  </p>
+                </div>
+              </article>
+            </div>
+            <div className="legalitas-preview-action">
+              <Link className="text-link" href="/legalitas">
+                Lihat Informasi Legalitas <span aria-hidden="true">↗</span>
+              </Link>
             </div>
           </div>
         </section>

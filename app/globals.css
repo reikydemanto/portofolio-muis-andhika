@@ -292,6 +292,35 @@
     .focus-number { color: var(--accent-text); font: 600 .78rem var(--sans); letter-spacing: .12em; }
     .focus-card h3 { margin: 40px 0 10px; font: 600 1.25rem/1.3 var(--sans); letter-spacing: -.015em; }
     .focus-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .legalitas-preview { background: var(--paper); border-bottom: 1px solid var(--line); }
+    .legalitas-preview-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .legalitas-preview-card { display: flex; align-items: flex-start; gap: 18px; min-width: 0; padding: 26px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
+    .legalitas-icon { display: grid; flex: 0 0 46px; width: 46px; height: 46px; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--primary); }
+    .legalitas-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
+    .legalitas-preview-card h3 { margin: 1px 0 7px; font: 600 1.08rem/1.35 var(--sans); letter-spacing: -.01em; }
+    .legalitas-preview-card p { margin: 0; color: var(--muted); font-size: .86rem; }
+    .legalitas-preview-action { display: flex; justify-content: center; }
+    .legalitas-preview-action .text-link { margin-top: 30px; }
+    .legalitas-page { min-height: 100vh; padding: 48px 0 100px; background: var(--paper); }
+    .legalitas-container { max-width: 1000px; }
+    .legalitas-page-header { max-width: 800px; margin-bottom: 38px; }
+    .legalitas-page-header h1 { margin: 14px 0 12px; font: 600 clamp(2rem, 5vw, 3.6rem)/1.12 var(--sans); letter-spacing: -.04em; }
+    .legalitas-page-header p, .legalitas-detail-heading p { max-width: 720px; margin: 0; color: var(--muted); line-height: 1.8; }
+    .legalitas-description { max-width: 760px; margin: -10px 0 38px; color: var(--muted); line-height: 1.8; white-space: pre-line; }
+    .legalitas-detail-section { margin-top: 54px; }
+    .legalitas-detail-heading { margin-bottom: 22px; }
+    .legalitas-detail-heading h2 { margin: 10px 0 8px; font: 600 clamp(1.5rem, 3vw, 2rem)/1.2 var(--sans); letter-spacing: -.025em; }
+    .legalitas-info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; }
+    .legalitas-info-item { min-width: 0; padding: 20px 22px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
+    .legalitas-info-item dt { color: var(--muted); font-size: .75rem; font-weight: 600; letter-spacing: .04em; }
+    .legalitas-info-item dd { margin: 6px 0 0; color: var(--ink); font-size: .92rem; white-space: pre-line; overflow-wrap: anywhere; }
+    .legalitas-empty { margin: 0; padding: 20px 22px; color: var(--muted); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); font-size: .88rem; }
+    .legalitas-document-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+    .legalitas-document-card { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; padding: 24px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
+    .legalitas-document-type { color: var(--accent-text); font-size: .68rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+    .legalitas-document-card h3 { margin: 9px 0 0; font: 600 1.08rem/1.35 var(--sans); }
+    .legalitas-document-card p { margin: 9px 0 20px; color: var(--muted); font-size: .86rem; }
+    .legalitas-document-link { margin-top: auto; min-height: 42px; padding-inline: 16px; font-size: .8rem; }
     /* Video */
     .video-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 20px; }
     .video-card { overflow: hidden; border-radius: var(--radius); background: var(--alt); border: 1px solid var(--line); transition: box-shadow .2s; }
@@ -455,6 +484,7 @@
       .stat { padding: 16px 12px; }
       .stat strong { font-size: 1.5rem; }
       .focus-grid, .activity-grid { grid-template-columns: 1fr; }
+      .legalitas-preview-grid, .legalitas-info-grid, .legalitas-document-grid { grid-template-columns: minmax(0, 1fr); }
       .focus-card { min-height: 190px; }
       .focus-card h3 { margin-top: 24px; }
       .video-grid { grid-template-columns: 1fr; }
@@ -468,6 +498,7 @@
       .documentation-index-heading { margin-bottom: 32px; }
       .documentation-index-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
       .documentation-page { padding: 30px 0 72px; }
+      .legalitas-page { padding: 30px 0 72px; }
       .documentation-back { margin-bottom: 28px; }
       .documentation-header { margin-bottom: 26px; }
       .documentation-section { margin-top: 48px; }
