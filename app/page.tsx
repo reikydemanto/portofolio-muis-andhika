@@ -29,8 +29,8 @@ export default async function Home() {
       {},
       { next: { revalidate: 30 } },
     ),
-    client.fetch<LegalitasRingkas | null>(
-      LEGALITAS_RINGKAS_QUERY,
+    client.fetch<LegalitasPerusahaan | null>(
+      LEGALITAS_HOMEPAGE_QUERY,
       {},
       { next: { revalidate: 30 } },
     ),
